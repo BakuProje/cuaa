@@ -1,0 +1,387 @@
+@import url("https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@600;700;800&family=Poppins:wght@400;500;600;700&display=swap");
+@import "tailwindcss";
+
+:root {
+  --cream: #fff7f4;
+  --soft-pink: #f8c8dc;
+  --rose: #e56b7f;
+  --dark: #3f2a2d;
+  --muted: #7a5c61;
+  --gold: #d4a373;
+  --paper: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--cream);
+  scrollbar-width: none;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--dark);
+  font-family: "Poppins", system-ui, sans-serif;
+  overflow: hidden;
+  text-rendering: geometricPrecision;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+body::before {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(63, 42, 45, 0.06) 1px, transparent 0);
+  background-size: 22px 22px;
+  content: "";
+  inset: 0;
+  opacity: 0.22;
+  pointer-events: none;
+  position: fixed;
+  z-index: 40;
+}
+
+.font-serif {
+  font-family: "Playfair Display", Georgia, serif;
+}
+
+.script {
+  font-family: "Great Vibes", cursive;
+}
+
+.romantic-bg {
+  background:
+    radial-gradient(circle at 78% 18%, rgba(255, 255, 255, 0.72), transparent 26%),
+    radial-gradient(circle at 58% 42%, rgba(248, 200, 220, 0.34), transparent 30%),
+    linear-gradient(rgba(255, 247, 244, 0.50), rgba(255, 241, 239, 0.58)),
+    url("/background%20utama.png") center / cover no-repeat;
+}
+
+.letter-bg {
+  background:
+    radial-gradient(circle at 50% 8%, rgba(255, 255, 255, 0.64), transparent 30%),
+    linear-gradient(rgba(255, 247, 244, 0.38), rgba(255, 241, 239, 0.46)),
+    url("/background%20surat.png") center / cover no-repeat;
+}
+
+.hero-ambient {
+  background:
+    radial-gradient(circle at 78% 18%, rgba(255, 255, 255, 0.96), transparent 26%),
+    radial-gradient(circle at 64% 44%, rgba(248, 200, 220, 0.62), transparent 28%),
+    radial-gradient(circle at 16% 78%, rgba(212, 163, 115, 0.25), transparent 32%),
+    linear-gradient(135deg, #fff7f4 0%, #fff1ef 48%, #fbe3e8 100%);
+}
+
+.letter-pattern {
+  background-image:
+    linear-gradient(rgba(229, 107, 127, 0.08) 1px, transparent 1px),
+    radial-gradient(circle at 18% 22%, rgba(212, 163, 115, 0.2), transparent 17%),
+    radial-gradient(circle at 82% 74%, rgba(248, 200, 220, 0.36), transparent 22%);
+  background-size: 100% 34px, 100% 100%, 100% 100%;
+}
+
+.letter-screen {
+  background: var(--cream);
+}
+
+.letter-paper {
+  background: transparent;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55);
+  animation: letter-paper-pop 1200ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes letter-paper-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.95) translateY(20px);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    filter: blur(0);
+  }
+}
+
+/* ===== ENVELOPE OPENING ANIMATION ===== */
+
+.envelope-trigger.is-opening {
+  animation: card-opening 1400ms cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+
+/* Flap opens up (rotates over the top using 3D flip) */
+.envelope-trigger.is-opening .envelope-flap {
+  transform: rotateX(180deg);
+  z-index: 1 !important;
+}
+
+.envelope-paper {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.5s ease-in-out;
+}
+
+/* Paper slides way up out of the envelope */
+.envelope-trigger.is-opening .envelope-paper {
+  transform: translateY(-95%) scale(1.02);
+  z-index: 6 !important;
+  opacity: 1 !important;
+}
+
+/* Heart seal fades and drops */
+.envelope-trigger.is-opening .envelope-seal {
+  opacity: 0;
+  transform: translate3d(-50%, 15px, 0) scale(0.7);
+  pointer-events: none;
+}
+
+/* Hover: paper peeks up slightly */
+.envelope-trigger:not(.is-opening):hover .envelope-paper {
+  transform: translateY(-24px);
+  opacity: 1;
+}
+
+.typing-caret {
+  animation: caret-blink 900ms cubic-bezier(0.32, 0.72, 0, 1) infinite;
+}
+
+.button-sakura {
+  animation: button-sakura-float 2200ms cubic-bezier(0.32, 0.72, 0, 1) infinite;
+  border-radius: 72% 28% 70% 30%;
+  transform: rotate(24deg);
+}
+
+.open-letter-label {
+  text-shadow: 0 1px 8px rgba(255, 255, 255, 0.78);
+}
+
+/* ponytail: floated media cards pop in when they appear */
+.media-card {
+  animation: media-pop 500ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes media-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+    filter: blur(3px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+  }
+}
+
+/* Letter content: paragraphs with clean spacing for mobile */
+.letter-content {
+  word-break: break-word;
+}
+
+.letter-paragraph {
+  margin: 0 0 2.2em 0;
+  overflow: hidden; /* contain floats within paragraph */
+}
+
+.letter-paragraph::after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+.fade-up {
+  animation: fade-up 900ms cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+
+.fade-up-delay {
+  animation: fade-up 1100ms 130ms cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+
+.sakura-petal {
+  animation: fall var(--duration) var(--delay) cubic-bezier(0.32, 0.72, 0, 1) infinite;
+  border-radius: 72% 28% 70% 30%;
+  height: calc(var(--size) * 1.45);
+  left: var(--x);
+  opacity: 0;
+  transform: translate3d(0, -10vh, 0) rotate(0deg);
+  width: var(--size);
+}
+
+/* Floating petal decorations on the envelope */
+.petal-drift {
+  animation: petal-drift-anim 4s ease-in-out infinite;
+}
+
+.petal-drift-2 {
+  animation: petal-drift-anim 5s 1.2s ease-in-out infinite;
+}
+
+@keyframes petal-drift-anim {
+  0%, 100% {
+    transform: translate(0, 0) rotate(var(--tw-rotate, 0deg));
+    opacity: 0.4;
+  }
+  50% {
+    transform: translate(3px, -4px) rotate(calc(var(--tw-rotate, 0deg) + 15deg));
+    opacity: 0.6;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    filter: blur(8px);
+    opacity: 0;
+    transform: translate3d(0, 34px, 0);
+  }
+  to {
+    filter: blur(0);
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes caret-blink {
+  0%,
+  45% {
+    opacity: 1;
+  }
+  46%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes button-sakura-float {
+  0%,
+  100% {
+    opacity: 0.8;
+    transform: translate3d(0, 0, 0) rotate(24deg);
+  }
+  50% {
+    opacity: 1;
+    transform: translate3d(-0.25rem, 0.2rem, 0) rotate(40deg);
+  }
+}
+
+@keyframes card-opening {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.02);
+    filter: blur(0);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.06);
+    filter: blur(5px);
+  }
+}
+
+@keyframes fall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+  }
+  12% {
+    opacity: 0.8;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(24px, 112vh, 0) rotate(260deg);
+  }
+}
+
+/* Envelope body perspective for 3D flap */
+.envelope-body {
+  perspective: 800px;
+}
+
+.envelope-flap {
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+}
+
+/* Subtle envelope shadow */
+.envelope-body::after {
+  content: "";
+  position: absolute;
+  bottom: -8px;
+  left: 10%;
+  right: 10%;
+  height: 16px;
+  background: radial-gradient(ellipse, rgba(229, 107, 127, 0.12), transparent 70%);
+  border-radius: 50%;
+  z-index: -1;
+}
+
+@media (max-width: 767px) {
+  body::before {
+    opacity: 0.14;
+  }
+
+  .romantic-bg {
+    background:
+      radial-gradient(circle at 50% 18%, rgba(255, 255, 255, 0.82), transparent 28%),
+      linear-gradient(rgba(255, 247, 244, 0.58), rgba(255, 241, 239, 0.66)),
+      url("/background%20utama.png") center / cover no-repeat;
+  }
+
+  .letter-bg {
+    background:
+      linear-gradient(rgba(255, 247, 244, 0.30), rgba(255, 241, 239, 0.42)),
+      url("/background%20surat.png") center / cover no-repeat;
+  }
+
+  .sakura-petal:nth-child(n + 9) {
+    display: none;
+  }
+
+  .romantic-bg > .mx-auto.grid {
+    align-content: center;
+    display: grid;
+    grid-template-rows: auto minmax(18rem, 1fr);
+    height: 100%;
+  }
+
+  .envelope-trigger {
+    align-self: center;
+    justify-self: center;
+    max-width: min(85vw, 20rem);
+    transform: translateY(0);
+  }
+
+  .envelope-trigger:hover {
+    transform: translateY(0);
+  }
+
+  .envelope-trigger .mt-5 {
+    margin-top: 0.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 1ms !important;
+  }
+}
